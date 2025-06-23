@@ -19,8 +19,8 @@ model User {
   ratings     Rating[]
   reminders   Reminder[]
   preferences UserPreferences?
-  watchlist   Movie[]          @relation("UserWatchlist")
   likes       Movie[]          @relation("UserLikes")
+  watchlist   Movie[]          @relation("UserWatchlist")
 }
 
 model UserPreferences {
@@ -37,24 +37,24 @@ model UserPreferences {
 }
 
 model Movie {
-  id          String     @id
-  title       String
-  overview    String
-  poster_path String?
+  id            String     @id
+  title         String
+  overview      String
+  rating        Float?
+  duration      Int?
+  language      String?
+  budget        Int?
+  revenue       Int?
   backdrop_path String?
-  release_date DateTime?
-  vote_average Float?
-  genre_ids   Int[]
-  rating      Float?
-  duration    Int?
-  language    String?
-  budget      Int?
-  revenue     Int?
-  ratings     Rating[]
-  genres      Genre[]    @relation("GenreToMovie")
-  playlists   Playlist[] @relation("PlaylistMovies")
-  watchlist   User[]     @relation("UserWatchlist")
-  likedBy     User[]     @relation("UserLikes")
+  genre_ids     Int[]
+  poster_path   String?
+  release_date  DateTime?
+  vote_average  Float?
+  ratings       Rating[]
+  genres        Genre[]    @relation("GenreToMovie")
+  playlists     Playlist[] @relation("PlaylistMovies")
+  likedBy       User[]     @relation("UserLikes")
+  watchlist     User[]     @relation("UserWatchlist")
 }
 
 model Genre {
@@ -72,6 +72,7 @@ model Rating {
   movieId   String
   movie     Movie    @relation(fields: [movieId], references: [id])
   user      User     @relation(fields: [userId], references: [id])
+
   @@unique([userId, movieId])
 }
 
